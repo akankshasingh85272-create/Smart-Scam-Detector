@@ -3,18 +3,25 @@ const axios = require('axios');
 const Scan = require('../models/Scan');
 
 const router = express.Router();
-router.post('/', async (req, res) => {
-    try {
-        const { text } = req.body;
-    const mlResponse = await axios.post('https://scam-detector-ml.onrender.com/predict', { text });
-    const { verdict, confidence } = mlResponse.data;
 
+const ML_URL = process.env.ML_URL || 'http://127.0.0.1:8000';
+
+// Message scan (text + links inside it)
+router.post('/', async (req, res) => {
+  try {
+    const { text } = req.body;
+    const ml = await axios.post(`${ML_URL}/analyze`, { text });
+    const { verdict, confidence, reason, top_words, urls, scam_type, advice } = ml.data;
 
     const scan = new Scan({
       text,
       verdict,
       confidence,
-      reason: verdict === 'Scam' ? 'Flagged by ML model based on message patterns' : 'No scam indicators found',
+      reason,
+      topWords: top_words,
+      urls,
+      scamType: scam_type,
+      advice,
     });
 
     await scan.save();
@@ -24,21 +31,12 @@ router.post('/', async (req, res) => {
   }
 });
 
-router.get('/', async (req, res) => {
-  try {
-    const scans = await Scan.find().sort({ createdAt: -1 });
-    res.status(200).json(scans);
-  } catch (err) {
-    res.status(500).json({ message: 'Server error', error: err.message });
-  }
-});
-
+// URL-only scan (same as before)
 router.post('/url', async (req, res) => {
   try {
     const { url } = req.body;
-
-    const mlResponse = await axios.post('https://scam-detector-ml.onrender.com/predict-url', { url });
-    const { verdict, confidence } = mlResponse.data;
+    const ml = await axios.post(`${ML_URL}/predict-url`, { url });
+    const { verdict, confidence } = ml.data;
 
     const scan = new Scan({
       text: url,
@@ -53,4 +51,15 @@ router.post('/url', async (req, res) => {
     res.status(500).json({ message: 'Server error', error: err.message });
   }
 });
+
+// History
+router.get('/', async (req, res) => {
+  try {
+    const scans = await Scan.find().sort({ createdAt: -1 });
+    res.status(200).json(scans);
+  } catch (err) {
+    res.status(500).json({ message: 'Server error', error: err.message });
+  }
+});
+
 module.exports = router;

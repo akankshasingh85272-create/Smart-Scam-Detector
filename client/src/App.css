@@ -301,3 +301,19 @@ a:hover {
   background: #1E2761;
   color: white;
 }
+
+mark.hl {
+  background: #ffd6d6;
+  color: #b00020;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.advice {
+  background: #fff3d6;
+  border-left: 4px solid #a28231;
+  padding: 10px 14px;
+  margin-top: 12px;
+  text-align: left;
+}
