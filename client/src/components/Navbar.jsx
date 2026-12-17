@@ -7,7 +7,7 @@ function Navbar() {
             <div className="nav-links">
                 <Link to="/scan">Scan</Link>
                 <Link to="/history">History</Link>
-                <Link to="/loginn">Login</Link>
+                <Link to="/login">Login</Link>
                 <Link to="/report">Report</Link>
             </div>
         </nav>

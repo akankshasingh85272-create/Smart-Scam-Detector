@@ -62,4 +62,14 @@ router.get('/', async (req, res) => {
   }
 });
 
+//Get all scan history
+router.get('/history', async (req, res) => {
+  try {
+    const scans = await Scan.find().Sort({ createdAt: -1 });
+    res.status(200).json(scans);
+  } catch (err) {
+    res.status(500).json({ message: 'Server error' , error: err.message });
+  }
+});
+
 module.exports = router;
