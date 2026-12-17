@@ -2,7 +2,8 @@ import { useState } from 'react';
 import axios from 'axios';
 
 // Agar tumne deployment ke liye config.js banaya hai to yahan wahi API_URL import karke use karo
-const API = 'http://localhost:5000';
+import { API_URL } from '../../config';
+const API = API_URL;
 
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
