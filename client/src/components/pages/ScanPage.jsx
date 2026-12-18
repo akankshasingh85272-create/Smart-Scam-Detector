@@ -32,7 +32,17 @@ function ScanPage() {
       const payload = scanType === 'message' ? { text: input } : { url: input };
       const res = await axios.post(endpoint, payload);
       setResult(res.data);
-    } catch (err) {
+    const oldHistory = JSON.parse(localStorage.getItem("scanHistory")) || [];
+    const newScan = {
+    text: input,
+    verdict: res.data.verdict || res.data.result,
+    confidence: res.data.confidence,
+    scanType: res.data.scanType || res.data.type,
+    createdAt: new Date().toLocaleString()
+  };
+  localStorage.setItem("scanHistory", JSON.stringify([newScan, ...oldHistory]));
+    
+  } catch (err) {
       console.log(err);
       setError('Scan failed. Please check that the servers are running and try again.');
     } finally {

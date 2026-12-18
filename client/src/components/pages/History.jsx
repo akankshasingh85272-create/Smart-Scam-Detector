@@ -1,14 +1,11 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
-import { API_URL } from '../../config';
 
 function History() {
   const [scans, setScans] = useState([]);
 
   useEffect(() => {
-    axios.get(`${API_URL}/api/scan/history`)
-      .then((res) => setScans(res.data))
-      .catch((err) => console.log(err));
+    const savedHistory = JSON.parse(localStorage.getItem("scanHistory")) || [];
+    setScans(savedHistory);
   }, []);
 
   return (
@@ -21,18 +18,18 @@ function History() {
           <thead>
             <tr>
               <th>Message</th>
-              <th>Reason</th>
+              <th>Reason / Type</th>
               <th>Result</th>
               <th>Date</th>
             </tr>
           </thead>
           <tbody>
-            {scans.map((scan) => (
-              <tr key={scan._id}>
+            {scans.map((scan, index) => (
+              <tr key={index}>
                 <td>{scan.text}</td>
+                <td>{scan.scanType || scan.reason || 'N/A'}</td>
                 <td>{scan.verdict}</td>
-                <td>{scan.reason}</td>
-                <td>{new Date(scan.createdAt).toLocaleDateString()}</td>
+                <td>{scan.createdAt}</td>
               </tr>
             ))}
           </tbody>
