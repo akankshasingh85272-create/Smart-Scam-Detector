@@ -6,7 +6,7 @@ function History() {
   const [scans, setScans] = useState([]);
 
   useEffect(() => {
-    axios.get(`${API_URL}/api/auth/history`)
+    axios.get(`${API_URL}/api/scan/history`)
       .then((res) => setScans(res.data))
       .catch((err) => console.log(err));
   }, []);
