@@ -7,7 +7,7 @@ const scanSchema = new mongoose.Schema({
   confidence: { type: Number, required: true },
   reason: { type: String },
   topWords: [String],
-  urls: [{ url: String, verdict: String, confidence: Number }],
+  urls: [mongoose.Schema.Types.Mixed],
   scamType: String,
   advice: String,
 }, { timestamps: true });
